@@ -52,9 +52,7 @@ The app is a fully static export (`output: "export"`), so `out/` can be served f
 
 ## Deployment
 
-Deployed to GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`). The workflow builds with `NEXT_PUBLIC_BASE_PATH=/hearth` and publishes `out/` whenever `main` changes.
-
-Live: https://syedjunaidali1.github.io/hearth/
+Not deployed. The app is a static export, so `out/` can be hosted on any static host (Vercel, Netlify, GitHub Pages). For GitHub Pages, build with `NEXT_PUBLIC_BASE_PATH=/hearth` so assets resolve under the repo subpath.
 
 ## Sample data
 
@@ -71,3 +69,4 @@ I used an AI coding agent (OpenCode) throughout:
 - To write this README.
 
 All generated code was run, inspected in a browser and fixed by hand where it broke; the AI was a fast collaborator, not an authority.
+
