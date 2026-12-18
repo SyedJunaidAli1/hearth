@@ -161,8 +161,17 @@ export const clients: Client[] = baseClients.map((c) => ({
   ...clientInfo[c.name],
 }));
 
+export const clientSlug = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
 export const clientByName = (name: string) =>
   clients.find((c) => c.name === name);
+
+export const clientBySlug = (slug: string) =>
+  clients.find((c) => clientSlug(c.name) === decodeURIComponent(slug));
 
 // ---- Derive work-item urgency / waiting-on flags ----
 const isDate = (d: string) => !isNaN(new Date(d).getTime());

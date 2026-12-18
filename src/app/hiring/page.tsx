@@ -50,9 +50,7 @@ export default function HiringPage() {
           </p>
         </div>
         <div className="flex items-end gap-2">
-          <Link href="/">
-            <a className="inline-flex items-center gap-1 text-small text-muted-foreground hover:text-primary">← Back to home</a>
-          </Link>
+          <Link href="/" className="inline-flex items-center gap-1 text-small text-muted-foreground hover:text-primary">← Back to home</Link>
         </div>
       </div>
 
@@ -71,7 +69,7 @@ export default function HiringPage() {
             </div>
             <div className="min-w-[180px]">
               <label className="block text-xs font-medium text-muted-foreground mb-1">Stage</label>
-              <select value={stage} onChange={(e) => setStage(e.target.value)} className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <select value={stage} onChange={(e) => setStage(e.target.value)} className="flex h-10 w-full rounded-md border border-input bg-surface px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 <option value="">All stages</option>
                 {STAGES.map((s) => (
                   <option key={s} value={s}>{s.replace("_", " ")}</option>
@@ -155,7 +153,7 @@ function StatCard({ label, value, variant, sub }: { label: string; value: number
       <div className="flex items-center justify-between">
         <div>
           <p className="text-caption text-muted-foreground">{label}</p>
-          <p className="text-h2 font-bold {color}">{value}</p>
+          <p className={`text-2xl font-bold tabular-nums ${color}`}>{value}</p>
         </div>
         <div className="text-right">
           <p className="text-xs text-muted-foreground">{sub}</p>

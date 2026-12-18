@@ -14,7 +14,7 @@ export function RoleSelector({ value, onChange }: RoleSelectorProps) {
   return (
     <div className="flex items-center gap-2">
       <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">View as</span>
-      <div className="inline-flex rounded-lg border border-input bg-background shadow-sm">
+      <div className="inline-flex rounded-lg border border-input bg-surface shadow-sm">
         {ALL_ROLES.map((role) => (
           <button
             key={role}

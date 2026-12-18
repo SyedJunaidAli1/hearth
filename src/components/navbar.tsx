@@ -3,77 +3,100 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { PART_LABELS, PART_PATHS, ALL_PARTS, ROLE_PARTS, ROLE_LABELS } from "@/lib/data";
+import { ROLE_PARTS } from "@/lib/data";
 import { RoleSelector, useSavedRole } from "@/components/role-selector";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const NAV_ITEMS = [
-  { key: "projects", label: "Projects", path: "/projects", icon: "⎋" },
-  { key: "clients", label: "Clients", path: "/clients", icon: "👥" },
-  { key: "finance", label: "Finance", path: "/finance", icon: "💰" },
-  { key: "hiring", label: "Hiring", path: "/hiring", icon: "🧑‍💼" },
-  { key: "sales", label: "Sales", path: "/sales", icon: "📈" },
+  { key: "projects", label: "Projects", path: "/projects" },
+  { key: "clients", label: "Clients", path: "/clients" },
+  { key: "finance", label: "Finance", path: "/finance" },
+  { key: "hiring", label: "Hiring", path: "/hiring" },
+  { key: "sales", label: "Sales", path: "/sales" },
 ];
 
 export function Navbar() {
   const pathname = usePathname();
   const [role, setRole] = useSavedRole("editor");
   const allowed = new Set(ROLE_PARTS[role]);
-
   const visibleItems = NAV_ITEMS.filter((i) => allowed.has(i.key));
 
   return (
-    <nav className="sticky top-0 z-40 border-b border-background bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 p-3 lg:p-4">
-        <div className="flex items-center gap-3">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground font-semibold text-sm">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
+      <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 lg:gap-6">
+        <Link href="/" className="flex items-center gap-2.5 shrink-0">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground font-bold text-sm">
             H
           </div>
-          <div>
+          <div className="hidden sm:block leading-tight">
             <div className="font-bold text-base tracking-tight">Hearth</div>
-            <div className="text-xs text-muted-foreground">Five apps · One home</div>
+            <div className="text-[11px] text-muted-foreground">Five apps · One home</div>
           </div>
-        </div>
+        </Link>
 
-        <div className="flex-1 lg:flex-1 lg:flex-row lg:items-center lg:gap-2 overflow-x-auto lg:overflow-visible lg:pb-0 pb-2 scrollbar-hide">
+        <nav
+          aria-label="Parts"
+          className="flex flex-1 items-center gap-1 overflow-x-auto scrollbar-hide"
+        >
           {visibleItems.map((item) => {
-            const active = pathname === item.path;
+            const active =
+              pathname === item.path || pathname.startsWith(item.path + "/");
             return (
               <Link
                 key={item.key}
                 href={item.path}
+                aria-current={active ? "page" : undefined}
                 className={[
-                  "flex flex-col items-center justify-center gap-1.5 px-3 py-2 rounded-md text-small font-medium transition-colors min-w-[88px] lg:min-w-auto lg:flex-row lg:gap-2 lg:px-4",
+                  "rounded-md px-3 py-1.5 text-small font-medium transition-colors whitespace-nowrap",
                   active
                     ? "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                    : "text-muted-foreground hover:bg-secondary hover:text-foreground",
                 ].filter(Boolean).join(" ")}
               >
-                <span className="text-sm">{item.icon}</span>
-                <span className="lg:block">{item.label}</span>
+                {item.label}
               </Link>
             );
           })}
+        </nav>
+
+        <div className="hidden sm:flex items-center border-l border-border pl-2 shrink-0">
+          <Link
+            href="/design-system"
+            aria-current={pathname === "/design-system" ? "page" : undefined}
+            className={[
+              "inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium transition-colors whitespace-nowrap",
+              pathname === "/design-system"
+                ? "bg-secondary text-foreground"
+                : "text-muted-foreground hover:bg-secondary hover:text-foreground",
+            ].join(" ")}
+          >
+            <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden />
+            Design system
+          </Link>
         </div>
 
-        <div className="flex items-center gap-2 lg:ml-auto">
+        <div className="flex items-center gap-2 shrink-0">
+          <div className="hidden md:flex items-center gap-2">
+            <RoleSelector value={role} onChange={setRole} />
+          </div>
+          <div className="md:hidden">
+            <label className="sr-only" htmlFor="role-select">View as role</label>
+            <select
+              id="role-select"
+              value={role}
+              onChange={(e) => setRole(e.target.value as typeof role)}
+              className="h-8 rounded-md border border-input bg-surface px-2 text-xs font-medium"
+            >
+              <option value="editor">Editor</option>
+              <option value="account">Account Manager</option>
+              <option value="finance">Finance</option>
+              <option value="recruiter">Recruiter</option>
+              <option value="sales">Sales</option>
+            </select>
+          </div>
           <ThemeToggle />
-          <RoleSelector value={role} onChange={setRole} />
         </div>
       </div>
-      {/* Role hint bar */}
-      <div className="bg-secondary border-y border-border px-4 py-2 flex items-center justify-between text-xs font-medium">
-        <span>
-          Showing {visibleItems.length} of {NAV_ITEMS.length} parts for{" "}
-          <span className="font-bold">{ROLE_LABELS[role]}</span>
-        </span>
-        <button
-          onClick={() => {}}
-          className="text-primary hover:underline"
-        >
-          Change role
-        </button>
-      </div>
-    </nav>
+    </header>
   );
 }

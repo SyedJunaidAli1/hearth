@@ -9,7 +9,7 @@ import { StatusTag } from "@/components/ui/status-tag";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Alert } from "@/components/ui/alert";
 import { EmptyState } from "@/components/ui/empty-state";
-import { workItems, clients, personName, PART_LABELS } from "@/lib/data";
+import { workItems, clients, personName, PART_LABELS, clientSlug } from "@/lib/data";
 import { formatDate, formatRelative } from "@/lib/date";
 
 import * as React from "react";
@@ -61,9 +61,7 @@ export default function ProjectsPage() {
           </p>
         </div>
         <div className="flex items-end gap-2">
-          <Link href="/">
-            <Button variant="ghost" size="sm">Back to home</Button>
-          </Link>
+          <Link href="/" className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-small text-muted-foreground hover:bg-secondary hover:text-foreground">← Back to home</Link>
         </div>
       </div>
 
@@ -84,7 +82,7 @@ export default function ProjectsPage() {
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
-                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex h-10 w-full rounded-md border border-input bg-surface px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <option value="">All statuses</option>
                 {STATUSES.map((s) => (
@@ -99,7 +97,7 @@ export default function ProjectsPage() {
               <select
                 value={client}
                 onChange={(e) => setClient(e.target.value)}
-                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex h-10 w-full rounded-md border border-input bg-surface px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <option value="">All clients</option>
                 {clientNames.map((c) => (
@@ -114,7 +112,7 @@ export default function ProjectsPage() {
               <select
                 value={priority}
                 onChange={(e) => setPriority(e.target.value)}
-                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex h-10 w-full rounded-md border border-input bg-surface px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <option value="">All priorities</option>
                 {PRIORITIES.map((p) => (
@@ -141,7 +139,7 @@ export default function ProjectsPage() {
                 "px-3 py-1.5 rounded-md text-xs font-medium border transition-colors",
                 active
                   ? "bg-primary border-primary text-primary-foreground"
-                  : "border-background bg-background text-muted-foreground hover:bg-muted",
+                  : "border-border bg-surface text-muted-foreground hover:bg-muted",
               ].filter(Boolean).join(" ")}
             >
               {label} <span className="ml-1 opacity-60">{counts[key]}</span>
@@ -180,7 +178,7 @@ export default function ProjectsPage() {
                 {filtered.map((item) => (
                   <TableRow key={item.id}>
                     <TableCell className="font-medium line-clamp-1">
-                      <Link href={`/clients/${encodeURIComponent(item.client)}`}>{item.title}</Link>
+                      <Link href={`/clients/${clientSlug(item.client)}`}>{item.title}</Link>
                     </TableCell>
                     <TableCell className="text-small">
                       {item.client}<br />

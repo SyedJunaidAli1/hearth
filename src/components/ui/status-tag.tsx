@@ -5,31 +5,44 @@ import * as React from "react";
 export type StatusTagVariant = string;
 
 const statusStyles: Record<string, string> = {
-  todo: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300",
-  in_progress: "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300",
-  client_review:
-    "bg-violet-100 text-violet-800 dark:bg-violet-900/30 dark:text-violet-300",
-  blocked: "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300",
-  done: "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300",
+  // Work states
+  todo: "bg-secondary text-muted",
+  in_progress: "bg-info/10 text-info border-info/25",
+  client_review: "bg-waiting-on-client/10 text-waiting-on-client border-waiting-on-client/25",
+  blocked: "bg-danger/10 text-danger border-danger/25",
+  done: "bg-success/10 text-success border-success/25",
 
-  "waiting-on-us":
-    "bg-info/10 text-info dark:bg-info/20 dark:text-info border border-info/20",
-  "waiting-on-client":
-    "bg-accent/10 text-accent dark:bg-accent/20 dark:text-accent-foreground border border-accent/20",
-  overdue: "bg-danger/10 text-danger dark:bg-danger/20 dark:text-danger border border-danger/20",
-  sent: "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300",
-  paid: "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300",
-  draft: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300",
-  open: "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300",
-  filled: "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300",
-  paused: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300",
-  interview: "bg-violet-100 text-violet-800 dark:bg-violet-900/30 dark:text-violet-300",
-  screening: "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300",
-  applied: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300",
-  offer: "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300",
-  rejected: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300",
-  hired: "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300",
-  neutral: "bg-secondary text-secondary-foreground",
+  // Waiting-on semantics
+  "waiting-on-us": "bg-waiting-on-us/10 text-waiting-on-us border-waiting-on-us/25",
+  "waiting-on-client": "bg-waiting-on-client/10 text-waiting-on-client border-waiting-on-client/25",
+  overdue: "bg-danger/10 text-danger border-danger/25",
+
+  // Finance
+  sent: "bg-info/10 text-info border-info/25",
+  paid: "bg-success/10 text-success border-success/25",
+  draft: "bg-secondary text-muted",
+  unpaid: "bg-danger/10 text-danger border-danger/25",
+
+  // Hiring
+  open: "bg-info/10 text-info border-info/25",
+  filled: "bg-success/10 text-success border-success/25",
+  paused: "bg-secondary text-muted",
+  applied: "bg-secondary text-muted",
+  screening: "bg-info/10 text-info border-info/25",
+  interview: "bg-waiting-on-client/10 text-waiting-on-client border-waiting-on-client/25",
+  offer: "bg-warning/10 text-warning border-warning/25",
+  hired: "bg-success/10 text-success border-success/25",
+  rejected: "bg-danger/10 text-danger border-danger/25",
+
+  // Sales
+  prospect: "bg-secondary text-muted",
+  qualified: "bg-info/10 text-info border-info/25",
+  proposal: "bg-waiting-on-client/10 text-waiting-on-client border-waiting-on-client/25",
+  negotiation: "bg-warning/10 text-warning border-warning/25",
+  won: "bg-success/10 text-success border-success/25",
+  lost: "bg-danger/10 text-danger border-danger/25",
+
+  neutral: "bg-secondary text-muted",
 };
 
 export interface StatusTagProps extends React.HTMLAttributes<HTMLSpanElement> {
@@ -46,13 +59,14 @@ export function StatusTag({
   return (
     <span
       className={[
-        "inline-flex items-center rounded-full px-2.5 py-0.5 text-caption font-medium border",
-        statusStyles[variant],
+        "inline-flex items-center gap-1.5 rounded-full border border-transparent px-2.5 py-0.5 text-caption font-medium uppercase tracking-wide whitespace-nowrap",
+        statusStyles[variant] ?? statusStyles.neutral,
         className,
       ].filter(Boolean).join(" ")}
       {...props}
     >
-      {label}
+      <span className="h-1.5 w-1.5 rounded-full bg-current opacity-70" aria-hidden />
+      {(label ?? variant).replace(/_/g, " ")}
     </span>
   );
 }

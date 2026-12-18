@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { StatusTag } from "@/components/ui/status-tag";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { EmptyState } from "@/components/ui/empty-state";
-import { clients, workItems, invoices, communications, lastCommunicationByClient, PART_LABELS, TODAY } from "@/lib/data";
+import { clients, workItems, invoices, communications, lastCommunicationByClient, PART_LABELS, TODAY, clientSlug } from "@/lib/data";
 import { formatDate, formatRelative, formatCurrency } from "@/lib/date";
 
 import * as React from "react";
@@ -38,9 +38,7 @@ export default function ClientsPage() {
           </p>
         </div>
         <div className="flex items-end gap-2">
-          <Link href="/">
-            <a className="inline-flex items-center gap-1 text-small text-muted-foreground hover:text-primary">← Back to home</a>
-          </Link>
+          <Link href="/" className="inline-flex items-center gap-1 text-small text-muted-foreground hover:text-primary">← Back to home</Link>
         </div>
       </div>
 
@@ -91,7 +89,7 @@ export default function ClientsPage() {
                   return (
                     <TableRow key={c.name}>
                       <TableCell className="font-medium">
-                        <Link href={`/clients/${encodeURIComponent(c.name)}`}>
+                        <Link href={`/clients/${clientSlug(c.name)}`}>
                           {c.name}
                         </Link>
                       </TableCell>

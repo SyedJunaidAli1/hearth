@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 function NavbarSkeleton() {
   return (
-    <nav className="sticky top-0 z-40 border-b border-background bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <nav className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="p-4 flex items-center justify-between gap-4">
         <div className="h-8 w-24 rounded-lg bg-muted animate-pulse" />
         <div className="flex-1 h-10 rounded-lg bg-muted animate-pulse" />

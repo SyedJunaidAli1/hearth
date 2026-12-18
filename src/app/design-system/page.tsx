@@ -69,7 +69,7 @@ export default function DesignSystemPage() {
               <CardContent className="pt-0 pb-6">
                 <div className="grid gap-2 md:grid-cols-4 lg:grid-cols-7">
                   {COLORS.map((c) => (
-                    <div key={c.name} className="flex flex-col items-center gap-2 p-3 rounded-lg border border-background">
+                    <div key={c.name} className="flex flex-col items-center gap-2 p-3 rounded-lg border border-border">
                       <div className={`w-full h-12 rounded-md ${c.swatch} ${c.text}`} />
                       <span className="text-xs font-medium">{c.name}</span>
                     </div>
@@ -297,13 +297,13 @@ function ComponentBlock({
       </CardHeader>
       <CardContent className="pt-0 pb-6 grid gap-4 md:grid-cols-2">
         <div className="col-span-2 md:col-span-1">
-          <div className="p-4 rounded-lg border border-background bg-background">{preview}</div>
+          <div className="p-4 rounded-lg border border-border bg-surface">{preview}</div>
         </div>
         <div className="md:col-span-1 flex flex-col">
           <div className="flex items-center gap-2 mb-2 text-xs font-medium text-muted-foreground uppercase tracking-wider">
             Usage
           </div>
-          <div className="flex-1 rounded-md border border-background bg-muted/50 p-3 font-mono text-xs overflow-x-auto whitespace-pre">
+          <div className="flex-1 rounded-md border border-border bg-secondary/60 p-3 font-mono text-xs overflow-x-auto whitespace-pre">
             {code}
           </div>
         </div>
